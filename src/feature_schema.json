@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "data_id": "ames-v1-seed42",
+  "dataset": {
+    "name": "Ames Housing",
+    "source_url": "https://jse.amstat.org/v19n3/decock/AmesHousing.txt",
+    "paper_doi": "https://doi.org/10.1080/10691898.2011.11889627",
+    "s3_raw_key": "raw/AmesHousing.csv",
+    "id_column": "PID",
+    "target_column": "SalePrice",
+    "currency": "USD"
+  },
+  "split": {
+    "group_column": "PID",
+    "seed": 42,
+    "train_ratio": 0.70,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15
+  },
+  "sagemaker_csv_format": {
+    "has_header": false,
+    "train_validation_columns": [
+      "SalePrice",
+      "Gr Liv Area",
+      "Lot Area",
+      "Overall Qual",
+      "Year Built",
+      "Full Bath",
+      "Garage Cars"
+    ],
+    "inference_columns": [
+      "Gr Liv Area",
+      "Lot Area",
+      "Overall Qual",
+      "Year Built",
+      "Full Bath",
+      "Garage Cars"
+    ]
+  },
+  "features": [
+    {
+      "position": 1,
+      "source_column": "Gr Liv Area",
+      "api_field": "living_area_sqft",
+      "type": "number",
+      "min_exclusive": 0,
+      "unit": "sqft",
+      "description": "Diện tích sinh hoạt trên mặt đất (ft²)"
+    },
+    {
+      "position": 2,
+      "source_column": "Lot Area",
+      "api_field": "lot_area_sqft",
+      "type": "number",
+      "min_exclusive": 0,
+      "unit": "sqft",
+      "description": "Diện tích thửa đất (ft²)"
+    },
+    {
+      "position": 3,
+      "source_column": "Overall Qual",
+      "api_field": "overall_quality",
+      "type": "integer",
+      "min_inclusive": 1,
+      "max_inclusive": 10,
+      "unit": "score",
+      "description": "Chất lượng tổng thể, thang điểm nguyên 1–10"
+    },
+    {
+      "position": 4,
+      "source_column": "Year Built",
+      "api_field": "year_built",
+      "type": "integer",
+      "min_inclusive": 1800,
+      "max_inclusive": 2026,
+      "unit": "year",
+      "description": "Năm xây dựng"
+    },
+    {
+      "position": 5,
+      "source_column": "Full Bath",
+      "api_field": "full_bath",
+      "type": "integer",
+      "min_inclusive": 0,
+      "unit": "count",
+      "description": "Số phòng tắm đầy đủ trên mặt đất"
+    },
+    {
+      "position": 6,
+      "source_column": "Garage Cars",
+      "api_field": "garage_cars",
+      "type": "integer",
+      "min_inclusive": 0,
+      "unit": "count",
+      "description": "Sức chứa gara, tính theo số ô tô"
+    }
+  ]
+}
