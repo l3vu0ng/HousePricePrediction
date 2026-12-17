@@ -1,0 +1,44 @@
+{
+  "api_name": "hpp-24110391-http-api-w2",
+  "protocol_type": "HTTP",
+  "region": "us-east-1",
+  "stage_name": "v1",
+  "auto_deploy": true,
+  "route": {
+    "route_key": "POST /predict",
+    "authorization_type": "AWS_IAM"
+  },
+  "integration": {
+    "integration_type": "AWS_PROXY",
+    "payload_format_version": "2.0",
+    "lambda_function_name": "hpp-24110391-predict",
+    "timeout_in_millis": 15000
+  },
+  "tags": {
+    "Project": "HousePricePrediction",
+    "Owner": "24110391"
+  },
+  "week2_test_plan": {
+    "precondition": "SageMaker endpoint đã được xóa ở Buổi 2.3 (list_endpoints == []).",
+    "cases": [
+      {
+        "name": "signed_invalid_payload",
+        "signed": true,
+        "expected_status": 400,
+        "purpose": "Xác minh tuyến API Gateway (AWS_IAM) -> Lambda và bước kiểm tra dữ liệu chạy trước khi gọi endpoint."
+      },
+      {
+        "name": "unsigned_request",
+        "signed": false,
+        "expected_status": 403,
+        "purpose": "Xác minh API Gateway từ chối yêu cầu không ký SigV4 và không kích hoạt Lambda."
+      },
+      {
+        "name": "signed_valid_payload_endpoint_deleted",
+        "signed": true,
+        "expected_status": 503,
+        "purpose": "Xác minh Lambda trả lỗi dịch vụ 503 sạch kèm request_id khi endpoint chưa mở."
+      }
+    ]
+  }
+}
