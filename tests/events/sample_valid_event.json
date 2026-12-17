@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /predict",
+  "rawPath": "/predict",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "requestId": "w2-test-valid-001",
+    "http": {
+      "method": "POST",
+      "path": "/predict"
+    }
+  },
+  "body": "{\"garage_cars\": 1, \"full_bath\": 1, \"year_built\": 1961, \"overall_quality\": 5, \"lot_area_sqft\": 11622, \"living_area_sqft\": 896}",
+  "isBase64Encoded": false
+}

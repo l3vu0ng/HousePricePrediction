@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /predict",
+  "rawPath": "/predict",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "requestId": "w2-test-invalid-001",
+    "http": {
+      "method": "POST",
+      "path": "/predict"
+    }
+  },
+  "body": "{\"living_area_sqft\": 896, \"lot_area_sqft\": 11622, \"overall_quality\": 11, \"year_built\": 1961, \"full_bath\": 1}",
+  "isBase64Encoded": false
+}
