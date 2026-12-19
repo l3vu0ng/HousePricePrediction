@@ -1,0 +1,163 @@
+{
+  "run_id": "run-20261217-114009",
+  "data_id": "ames-v1-seed42",
+  "created_at_utc": "2026-12-17T12:48:15.217863+00:00",
+  "account_id": "339713166540",
+  "region": "us-east-1",
+  "role_arn": "arn:aws:iam::339713166540:role/LabRole",
+  "sdk_versions": {
+    "python": "3.10.20",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "boto3": "1.44.21",
+    "sagemaker": "2.257.9",
+    "xgboost": "2.1.4"
+  },
+  "baseline_validation": {
+    "n_samples": 439,
+    "rmse_usd": 80417.77,
+    "mae_usd": 58730.76,
+    "baseline_prediction_usd": 180006.3
+  },
+  "selected_job_name": "hpp-xgb-run-20261217-114009-d4",
+  "selected_model_artifact_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz",
+  "container_image_uri": "683313688378.dkr.ecr.us-east-1.amazonaws.com/sagemaker-xgboost:1.7-1",
+  "instance_type": "ml.m5.large",
+  "selected_hyperparameters": {
+    "objective": "reg:squarederror",
+    "eval_metric": "rmse",
+    "num_round": "150",
+    "max_depth": "4",
+    "eta": "0.1"
+  },
+  "selected_validation_metrics": {
+    "n_samples": 439,
+    "rmse_usd": 27446.06,
+    "mae_usd": 18880.97
+  },
+  "selected_improvement_vs_baseline": {
+    "rmse_improvement_usd": 52971.71,
+    "mae_improvement_usd": 39849.79
+  },
+  "all_training_runs": [
+    {
+      "job_name": "hpp-xgb-run-20261217-114009-d4",
+      "job_arn": "arn:aws:sagemaker:us-east-1:339713166540:training-job/hpp-xgb-run-20261217-114009-d4",
+      "status": "Completed",
+      "instance_type": "ml.m5.large",
+      "instance_count": 1,
+      "container_image_uri": "683313688378.dkr.ecr.us-east-1.amazonaws.com/sagemaker-xgboost:1.7-1",
+      "hyperparameters": {
+        "objective": "reg:squarederror",
+        "eval_metric": "rmse",
+        "num_round": "150",
+        "max_depth": "4",
+        "eta": "0.1"
+      },
+      "training_time_seconds": 134,
+      "billable_time_seconds": 134,
+      "creation_time_utc": "2026-12-17T11:41:45.895000+00:00",
+      "training_end_time_utc": "2026-12-17T11:44:50.746000+00:00",
+      "model_artifact_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz",
+      "sagemaker_final_metrics": {
+        "train:rmse": 19257.9258,
+        "validation:rmse": 27446.0566
+      },
+      "log_tail": [
+        "[135]#011train-rmse:19737.24805#011validation-rmse:27438.74219",
+        "[136]#011train-rmse:19690.16797#011validation-rmse:27460.86914",
+        "[137]#011train-rmse:19650.00586#011validation-rmse:27468.57422",
+        "[138]#011train-rmse:19641.14453#011validation-rmse:27465.24805",
+        "[139]#011train-rmse:19629.03711#011validation-rmse:27474.12305",
+        "[140]#011train-rmse:19592.44141#011validation-rmse:27481.16016",
+        "[141]#011train-rmse:19526.41602#011validation-rmse:27462.54883",
+        "[142]#011train-rmse:19498.60742#011validation-rmse:27451.70703",
+        "[143]#011train-rmse:19473.61523#011validation-rmse:27427.04492",
+        "[144]#011train-rmse:19439.49219#011validation-rmse:27466.95312",
+        "[145]#011train-rmse:19389.55469#011validation-rmse:27460.86523",
+        "[146]#011train-rmse:19351.73438#011validation-rmse:27470.56641",
+        "[147]#011train-rmse:19305.49023#011validation-rmse:27431.24219",
+        "[148]#011train-rmse:19284.21094#011validation-rmse:27433.71289",
+        "[149]#011train-rmse:19257.92578#011validation-rmse:27446.05664"
+      ],
+      "artifact_bytes": 54180,
+      "notebook_load_method": "Booster.load_model",
+      "validation_metrics": {
+        "n_samples": 439,
+        "rmse_usd": 27446.06,
+        "mae_usd": 18880.97
+      },
+      "improvement_vs_baseline": {
+        "rmse_improvement_usd": 52971.71,
+        "mae_improvement_usd": 39849.79
+      }
+    },
+    {
+      "job_name": "hpp-xgb-run-20261217-114009-d6",
+      "job_arn": "arn:aws:sagemaker:us-east-1:339713166540:training-job/hpp-xgb-run-20261217-114009-d6",
+      "status": "Completed",
+      "instance_type": "ml.m5.large",
+      "instance_count": 1,
+      "container_image_uri": "683313688378.dkr.ecr.us-east-1.amazonaws.com/sagemaker-xgboost:1.7-1",
+      "hyperparameters": {
+        "eta": "0.1",
+        "eval_metric": "rmse",
+        "max_depth": "6",
+        "num_round": "150",
+        "objective": "reg:squarederror"
+      },
+      "training_time_seconds": 144,
+      "billable_time_seconds": 144,
+      "creation_time_utc": "2026-12-17T11:45:02.475000+00:00",
+      "training_end_time_utc": "2026-12-17T11:48:09.604000+00:00",
+      "model_artifact_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d6/output/model.tar.gz",
+      "sagemaker_final_metrics": {
+        "train:rmse": 13094.9697,
+        "validation:rmse": 28550.6777
+      },
+      "log_tail": [
+        "[135]#011train-rmse:13564.62598#011validation-rmse:28566.83789",
+        "[136]#011train-rmse:13557.16211#011validation-rmse:28554.64453",
+        "[137]#011train-rmse:13533.85742#011validation-rmse:28554.72070",
+        "[138]#011train-rmse:13452.77930#011validation-rmse:28555.27539",
+        "[139]#011train-rmse:13424.64941#011validation-rmse:28572.59180",
+        "[140]#011train-rmse:13394.67871#011validation-rmse:28582.86523",
+        "[141]#011train-rmse:13318.48144#011validation-rmse:28594.53125",
+        "[142]#011train-rmse:13299.02930#011validation-rmse:28592.09180",
+        "[143]#011train-rmse:13276.78809#011validation-rmse:28608.50195",
+        "[144]#011train-rmse:13220.48144#011validation-rmse:28575.60156",
+        "[145]#011train-rmse:13213.57422#011validation-rmse:28560.06641",
+        "[146]#011train-rmse:13190.43457#011validation-rmse:28563.27148",
+        "[147]#011train-rmse:13119.06738#011validation-rmse:28537.15625",
+        "[148]#011train-rmse:13100.11328#011validation-rmse:28554.00586",
+        "[149]#011train-rmse:13094.96973#011validation-rmse:28550.67773"
+      ],
+      "artifact_bytes": 164407,
+      "notebook_load_method": "Booster.load_model",
+      "validation_metrics": {
+        "n_samples": 439,
+        "rmse_usd": 28550.68,
+        "mae_usd": 19424.86
+      },
+      "improvement_vs_baseline": {
+        "rmse_improvement_usd": 51867.09,
+        "mae_improvement_usd": 39305.9
+      }
+    }
+  ],
+  "reference_validation_sample": {
+    "pid": "0526350040",
+    "csv_row": "896,11622,5,1961,1,1",
+    "json_payload": {
+      "living_area_sqft": 896,
+      "lot_area_sqft": 11622,
+      "overall_quality": 5,
+      "year_built": 1961,
+      "full_bath": 1,
+      "garage_cars": 1
+    },
+    "actual_price_usd": 105000.0,
+    "notebook_predicted_price_usd": 124699.75,
+    "notebook_predicted_price_raw": 124699.75
+  }
+}
