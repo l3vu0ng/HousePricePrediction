@@ -1,0 +1,462 @@
+{
+  "week": 3,
+  "generated_at_utc": "2026-12-25T04:55:26.139205+00:00",
+  "git_commit": "eb629e7cf74437f3b8e81eb1ec4910f5c7a5db2e",
+  "account_id": "339713166540",
+  "region": "us-east-1",
+  "api_deploy": {
+    "deploy_mode": "cloudformation",
+    "fallback_reason": null,
+    "account_id": "339713166540",
+    "region": "us-east-1",
+    "stack_name": "hpp-24110391-serving-w3",
+    "stack_id": "arn:aws:cloudformation:us-east-1:339713166540:stack/hpp-24110391-serving-w3/eab29390-001d-11f2-b60a-0effe322c9cf",
+    "stack_status": "CREATE_COMPLETE",
+    "api_id": "fkh0veqnb2",
+    "api_name": "hpp-24110391-http-api-w3",
+    "api_endpoint": "https://fkh0veqnb2.execute-api.us-east-1.amazonaws.com",
+    "invoke_url": "https://fkh0veqnb2.execute-api.us-east-1.amazonaws.com/v1/predict",
+    "route_key": "POST /predict",
+    "authorization_type": "AWS_IAM",
+    "lambda_function_name": "hpp-24110391-predict-w3",
+    "lambda_function_arn": "arn:aws:lambda:us-east-1:339713166540:function:hpp-24110391-predict-w3",
+    "access_log_group_name": "/aws/apigateway/hpp-24110391-http-api-w3",
+    "lambda_zip_s3_uri": "s3://hpp-24110391-use1-280606/infra/lambda/hpp-24110391-predict-w3-14866bef9205.zip",
+    "lambda_zip_sha256": "14866bef92057fbd2266759385e4dc1a3230049cbae09af3a011e7b0fc021464",
+    "deployed_at_utc": "2026-12-25T04:45:19.793787+00:00"
+  },
+  "endpoint_deploy": {
+    "reused_existing": false,
+    "account_id": "339713166540",
+    "region": "us-east-1",
+    "endpoint_name": "hpp-24110391-endpoint-w3",
+    "endpoint_arn": "arn:aws:sagemaker:us-east-1:339713166540:endpoint/hpp-24110391-endpoint-w3",
+    "endpoint_status": "InService",
+    "endpoint_config_name": "hpp-24110391-cfg-w3-20261225-044658",
+    "model_name": "hpp-24110391-model-w3-20261225-044658",
+    "instance_type": "ml.m5.large",
+    "instance_count": 1,
+    "model_artifact_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz",
+    "created_at_utc": "2026-12-25T04:46:58.772973+00:00",
+    "inservice_at_utc": "2026-12-25T04:50:46.309495+00:00",
+    "deploy_duration_seconds": 227.5
+  },
+  "endpoint_teardown": {
+    "region": "us-east-1",
+    "endpoint_name": "hpp-24110391-endpoint-w3",
+    "endpoint_existed": false,
+    "delete_requested_at_utc": "2026-12-25T04:54:35.306449+00:00",
+    "verified_deleted_at_utc": "2026-12-25T04:54:35.690280+00:00",
+    "remaining_endpoints": [],
+    "deleted_endpoint_config": null,
+    "deleted_model": null,
+    "s3_artifact_preserved": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz"
+  },
+  "endpoint_lifetime_seconds": 456.9,
+  "three_way_parity": {
+    "pid": "0526350040",
+    "csv_row": "896,11622,5,1961,1,1",
+    "notebook_price_usd": 124699.75,
+    "endpoint_direct_price_usd": 124699.75,
+    "endpoint_direct_latency_ms": 139.51,
+    "api_reversed_json_price_usd": 124699.75,
+    "api_reversed_json_latency_ms": 3116.1,
+    "api_request_id": "I7NxXjz-IAMEKGQ=",
+    "max_diff_usd": 0.0
+  },
+  "observability_batch": [
+    {
+      "label": "ref_val_PID_0526350040",
+      "status_code": 200,
+      "latency_ms": 3116.1,
+      "request_id": "I7NxXjz-IAMEKGQ=",
+      "predicted_price_usd": 124699.75,
+      "actual_price_usd": 105000.0,
+      "called_at_utc": "2026-12-25T04:52:01.914587+00:00"
+    },
+    {
+      "label": "test_idx0_PID_0527182190",
+      "status_code": 200,
+      "latency_ms": 111.92,
+      "request_id": "I7Nx4iYbIAMEJUA=",
+      "predicted_price_usd": 229732.0,
+      "actual_price_usd": 212000.0,
+      "called_at_utc": "2026-12-25T04:52:02.027601+00:00"
+    },
+    {
+      "label": "test_idx1_PID_0527402200",
+      "status_code": 200,
+      "latency_ms": 102.9,
+      "request_id": "I7Nx5i-roAMEcaA=",
+      "predicted_price_usd": 149079.36,
+      "actual_price_usd": 149000.0,
+      "called_at_utc": "2026-12-25T04:52:02.131393+00:00"
+    },
+    {
+      "label": "test_idx2_PID_0527427230",
+      "status_code": 200,
+      "latency_ms": 73.34,
+      "request_id": "I7Nx6j4TIAMEcrA=",
+      "predicted_price_usd": 189771.61,
+      "actual_price_usd": 184000.0,
+      "called_at_utc": "2026-12-25T04:52:02.205544+00:00"
+    },
+    {
+      "label": "test_idx3_PID_0527451180",
+      "status_code": 200,
+      "latency_ms": 78.4,
+      "request_id": "I7Nx7jxqIAMEJmA=",
+      "predicted_price_usd": 103699.52,
+      "actual_price_usd": 96000.0,
+      "called_at_utc": "2026-12-25T04:52:02.284716+00:00"
+    },
+    {
+      "label": "test_idx4_PID_0527452190",
+      "status_code": 200,
+      "latency_ms": 81.59,
+      "request_id": "I7Nx7g22IAMEJYQ=",
+      "predicted_price_usd": 148421.47,
+      "actual_price_usd": 127500.0,
+      "called_at_utc": "2026-12-25T04:52:02.367102+00:00"
+    }
+  ],
+  "error_cases": {
+    "400": {
+      "status": 400,
+      "latency_ms": 58.65,
+      "request_id": "I7Nx8jlUoAMEJ8Q=",
+      "body": {
+        "error": "Invalid request payload",
+        "details": [
+          "Thiếu trường bắt buộc: garage_cars.",
+          "Trường 'overall_quality' phải <= 10."
+        ],
+        "request_id": "I7Nx8jlUoAMEJ8Q="
+      }
+    },
+    "403": {
+      "status": 403,
+      "latency_ms": 14.62,
+      "request_id": "I7Nx9g3JoAMEJYQ=",
+      "body": {
+        "message": "Forbidden"
+      }
+    },
+    "503": {
+      "status": 503,
+      "latency_ms": 65.39,
+      "request_id": "I7OJ6hx1IAMEczg=",
+      "body": {
+        "error": "Prediction service unavailable",
+        "request_id": "I7OJ6hx1IAMEczg="
+      }
+    }
+  },
+  "cloudwatch_correlation": [
+    {
+      "case": "200_valid_reversed_keys",
+      "request_id": "I7NxXjz-IAMEKGQ=",
+      "http_status": 200,
+      "client_latency_ms": 3116.1,
+      "apigw_access_log_found": true,
+      "apigw_status": "200",
+      "apigw_latency_ms": "3091",
+      "lambda_log_found": true,
+      "lambda_event": "predict_succeeded",
+      "lambda_invoke_ms": 204.74,
+      "lambda_error_code": null,
+      "last_observed_step": "SageMaker Endpoint -> Lambda -> API Gateway (200 OK)",
+      "apigw_raw": {
+        "request_id": "I7NxXjz-IAMEKGQ=",
+        "request_time": "25/Dec/2026:04:51:58 +0000",
+        "http_method": "POST",
+        "route_key": "POST /predict",
+        "status": "200",
+        "response_latency_ms": "3091",
+        "integration_status": "200",
+        "integration_latency_ms": "3064",
+        "integration_error": "-",
+        "authorizer_error": "-",
+        "error_message": "-",
+        "source_ip": "34.236.55.223"
+      },
+      "lambda_raw": {
+        "event": "predict_succeeded",
+        "request_id": "I7NxXjz-IAMEKGQ=",
+        "model_version": "hpp-xgb-run-20261217-114009-d4",
+        "endpoint_name": "hpp-24110391-endpoint-w3",
+        "status_code": 200,
+        "endpoint_invoke_ms": 204.74,
+        "predicted_price": 124699.75
+      }
+    },
+    {
+      "case": "400_signed_invalid_payload",
+      "request_id": "I7Nx8jlUoAMEJ8Q=",
+      "http_status": 400,
+      "client_latency_ms": 58.65,
+      "apigw_access_log_found": true,
+      "apigw_status": "400",
+      "apigw_latency_ms": "36",
+      "lambda_log_found": true,
+      "lambda_event": "predict_validation_failed",
+      "lambda_invoke_ms": null,
+      "lambda_error_code": null,
+      "last_observed_step": "Lambda validate_and_serialize (trả 400 trước khi gọi Endpoint)",
+      "apigw_raw": {
+        "request_id": "I7Nx8jlUoAMEJ8Q=",
+        "request_time": "25/Dec/2026:04:52:02 +0000",
+        "http_method": "POST",
+        "route_key": "POST /predict",
+        "status": "400",
+        "response_latency_ms": "36",
+        "integration_status": "200",
+        "integration_latency_ms": "20",
+        "integration_error": "-",
+        "authorizer_error": "-",
+        "error_message": "-",
+        "source_ip": "34.236.55.223"
+      },
+      "lambda_raw": {
+        "event": "predict_validation_failed",
+        "request_id": "I7Nx8jlUoAMEJ8Q=",
+        "model_version": "hpp-xgb-run-20261217-114009-d4",
+        "status_code": 400,
+        "error_count": 2
+      }
+    },
+    {
+      "case": "403_unsigned_request",
+      "request_id": "I7Nx9g3JoAMEJYQ=",
+      "http_status": 403,
+      "client_latency_ms": 14.62,
+      "apigw_access_log_found": true,
+      "apigw_status": "403",
+      "apigw_latency_ms": "0",
+      "lambda_log_found": false,
+      "lambda_event": "NOT_INVOKED",
+      "lambda_invoke_ms": null,
+      "lambda_error_code": null,
+      "last_observed_step": "API Gateway AWS_IAM Authorizer (chặn 403, không gọi Lambda)",
+      "apigw_raw": {
+        "request_id": "I7Nx9g3JoAMEJYQ=",
+        "request_time": "25/Dec/2026:04:52:02 +0000",
+        "http_method": "POST",
+        "route_key": "POST /predict",
+        "status": "403",
+        "response_latency_ms": "0",
+        "integration_status": "-",
+        "integration_latency_ms": "-",
+        "integration_error": "-",
+        "authorizer_error": "The request for the IAM Authorizer doesn't match the format that API Gateway expects.",
+        "error_message": "Forbidden",
+        "source_ip": "34.236.55.223"
+      },
+      "lambda_raw": null
+    },
+    {
+      "case": "503_endpoint_deleted",
+      "request_id": "I7OJ6hx1IAMEczg=",
+      "http_status": 503,
+      "client_latency_ms": 65.39,
+      "apigw_access_log_found": true,
+      "apigw_status": "503",
+      "apigw_latency_ms": "36",
+      "lambda_log_found": true,
+      "lambda_event": "predict_endpoint_error",
+      "lambda_invoke_ms": 5.11,
+      "lambda_error_code": "ValidationError",
+      "last_observed_step": "Lambda invoke_endpoint catch (Endpoint đã xóa -> trả 503 sạch)",
+      "apigw_raw": {
+        "request_id": "I7OJ6hx1IAMEczg=",
+        "request_time": "25/Dec/2026:04:54:35 +0000",
+        "http_method": "POST",
+        "route_key": "POST /predict",
+        "status": "503",
+        "response_latency_ms": "36",
+        "integration_status": "200",
+        "integration_latency_ms": "22",
+        "integration_error": "-",
+        "authorizer_error": "-",
+        "error_message": "-",
+        "source_ip": "34.236.55.223"
+      },
+      "lambda_raw": {
+        "event": "predict_endpoint_error",
+        "request_id": "I7OJ6hx1IAMEczg=",
+        "model_version": "hpp-xgb-run-20261217-114009-d4",
+        "endpoint_name": "hpp-24110391-endpoint-w3",
+        "status_code": 503,
+        "endpoint_invoke_ms": 5.11,
+        "error_code": "ValidationError"
+      }
+    }
+  ],
+  "cloudwatch_metrics": {
+    "sagemaker": {
+      "Invocations": [
+        {
+          "Timestamp": "2026-12-25T04:50:00+00:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Sum": 1.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Sum": 8.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Sum": 1.0,
+          "Unit": "None"
+        }
+      ],
+      "ModelLatency_us": [
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Average": 24539.0,
+          "Minimum": 24539.0,
+          "Maximum": 24539.0,
+          "Unit": "Microseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Average": 6007.5,
+          "Minimum": 4422.0,
+          "Maximum": 9471.0,
+          "Unit": "Microseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Average": 5046.0,
+          "Minimum": 5046.0,
+          "Maximum": 5046.0,
+          "Unit": "Microseconds"
+        }
+      ],
+      "OverheadLatency_us": [
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Average": 95959.0,
+          "Maximum": 95959.0,
+          "Unit": "Microseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Average": 15584.25,
+          "Maximum": 54007.0,
+          "Unit": "Microseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Average": 8250.0,
+          "Maximum": 8250.0,
+          "Unit": "Microseconds"
+        }
+      ],
+      "Invocation5XXErrors": [
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        }
+      ]
+    },
+    "sagemaker_summary": {
+      "invocations_sum": 10.0,
+      "avg_model_latency_ms": 11.86,
+      "avg_overhead_latency_ms": 39.93
+    },
+    "lambda": {
+      "Invocations": [
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Sum": 8.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-25T04:54:00+00:00",
+          "Sum": 2.0,
+          "Unit": "Count"
+        }
+      ],
+      "Duration_ms": [
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Average": 2792.85,
+          "Maximum": 2792.85,
+          "Unit": "Milliseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Average": 19.215,
+          "Maximum": 26.34,
+          "Unit": "Milliseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Average": 24.23,
+          "Maximum": 24.23,
+          "Unit": "Milliseconds"
+        },
+        {
+          "Timestamp": "2026-12-25T04:54:00+00:00",
+          "Average": 25.495,
+          "Maximum": 30.87,
+          "Unit": "Milliseconds"
+        }
+      ],
+      "Errors": [
+        {
+          "Timestamp": "2026-12-25T04:51:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-25T04:52:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-25T04:53:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-25T04:54:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        }
+      ]
+    },
+    "lambda_summary": {
+      "invocations_sum": 12.0,
+      "errors_sum": 0.0
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "evidence_id": "E03",
+  "evaluated_at_utc": "2026-12-25T04:37:47.193057+00:00",
+  "account_id": "339713166540",
+  "region": "us-east-1",
+  "data_id": "ames-v1-seed42",
+  "selected_job_name": "hpp-xgb-run-20261217-114009-d4",
+  "model_artifact_s3_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz",
+  "model_artifact_sha256": "de6344bd09eed9687d4c04707b7acb1f83d414d66edf1bff27398f1764a16f47",
+  "n_test_samples": 440,
+  "baseline_test": {
+    "n_samples": 440,
+    "rmse_usd": 87377.78,
+    "mae_usd": 62274.93,
+    "baseline_prediction_usd": 180006.3
+  },
+  "xgboost_test": {
+    "n_samples": 440,
+    "rmse_usd": 29955.39,
+    "mae_usd": 20379.0
+  },
+  "improvement_vs_baseline": {
+    "rmse_improvement_usd": 57422.39,
+    "mae_improvement_usd": 41895.93
+  },
+  "tier_summary": {
+    "< $150,000": {
+      "n_samples": 187,
+      "rmse_usd": 22071.05,
+      "mae_usd": 15253.95
+    },
+    "$150,000 - $250,000": {
+      "n_samples": 181,
+      "rmse_usd": 23238.66,
+      "mae_usd": 18196.36
+    },
+    "> $250,000": {
+      "n_samples": 72,
+      "rmse_usd": 53487.19,
+      "mae_usd": 39176.82
+    }
+  },
+  "top_5_largest_errors": [
+    {
+      "PID": "0528164060",
+      "Gr Liv Area": "2470",
+      "Lot Area": "12720",
+      "Overall Qual": "10",
+      "Year Built": "2003",
+      "Full Bath": "1",
+      "Garage Cars": "3",
+      "actual_price_usd": 615000.0,
+      "baseline_pred_usd": 180006.3,
+      "baseline_abs_error_usd": 434993.7,
+      "xgb_pred_usd": 432057.72,
+      "xgb_error_usd": -182942.28,
+      "xgb_abs_error_usd": 182942.28
+    },
+    {
+      "PID": "0527252070",
+      "Gr Liv Area": "1419",
+      "Lot Area": "8089",
+      "Overall Qual": "8",
+      "Year Built": "2007",
+      "Full Bath": "2",
+      "Garage Cars": "2",
+      "actual_price_usd": 392000.0,
+      "baseline_pred_usd": 180006.3,
+      "baseline_abs_error_usd": 211993.7,
+      "xgb_pred_usd": 216472.36,
+      "xgb_error_usd": -175527.64,
+      "xgb_abs_error_usd": 175527.64
+    },
+    {
+      "PID": "0528118110",
+      "Gr Liv Area": "2206",
+      "Lot Area": "13975",
+      "Overall Qual": "9",
+      "Year Built": "2005",
+      "Full Bath": "2",
+      "Garage Cars": "3",
+      "actual_price_usd": 300000.0,
+      "baseline_pred_usd": 180006.3,
+      "baseline_abs_error_usd": 119993.7,
+      "xgb_pred_usd": 431333.34,
+      "xgb_error_usd": 131333.34,
+      "xgb_abs_error_usd": 131333.34
+    },
+    {
+      "PID": "0535126180",
+      "Gr Liv Area": "2380",
+      "Lot Area": "18450",
+      "Overall Qual": "6",
+      "Year Built": "1965",
+      "Full Bath": "2",
+      "Garage Cars": "2",
+      "actual_price_usd": 129000.0,
+      "baseline_pred_usd": 180006.3,
+      "baseline_abs_error_usd": 51006.3,
+      "xgb_pred_usd": 252717.19,
+      "xgb_error_usd": 123717.19,
+      "xgb_abs_error_usd": 123717.19
+    },
+    {
+      "PID": "0528366050",
+      "Gr Liv Area": "3228",
+      "Lot Area": "12692",
+      "Overall Qual": "8",
+      "Year Built": "1992",
+      "Full Bath": "3",
+      "Garage Cars": "2",
+      "actual_price_usd": 430000.0,
+      "baseline_pred_usd": 180006.3,
+      "baseline_abs_error_usd": 249993.7,
+      "xgb_pred_usd": 321669.0,
+      "xgb_error_usd": -108331.0,
+      "xgb_abs_error_usd": 108331.0
+    }
+  ],
+  "csv_verification": {
+    "row_count": 440,
+    "columns": [
+      "PID",
+      "Gr Liv Area",
+      "Lot Area",
+      "Overall Qual",
+      "Year Built",
+      "Full Bath",
+      "Garage Cars",
+      "actual_price_usd",
+      "baseline_pred_usd",
+      "baseline_abs_error_usd",
+      "xgb_pred_usd",
+      "xgb_error_usd",
+      "xgb_abs_error_usd"
+    ],
+    "max_recalculation_diff_usd": 0.0,
+    "sample_check_first_row": {
+      "PID": "0527182190",
+      "actual_price_usd": 212000.0,
+      "xgb_pred_usd": 229732.0,
+      "xgb_abs_error_usd": 17732.0,
+      "manual_recalc_abs_error_usd": 17732.0
+    },
+    "worst_error_row": {
+      "PID": "0528164060",
+      "actual_price_usd": 615000.0,
+      "xgb_pred_usd": 432057.72,
+      "xgb_abs_error_usd": 182942.28
+    }
+  },
+  "outputs_s3": {
+    "predictions_test_csv": "s3://hpp-24110391-use1-280606/reports/week3/predictions_test.csv",
+    "chart_png": "s3://hpp-24110391-use1-280606/reports/week3/actual_vs_predicted_test.png",
+    "summary_json": "s3://hpp-24110391-use1-280606/reports/week3/test_evaluation_summary.json"
+  }
+}
