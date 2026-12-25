@@ -1,0 +1,22 @@
+{
+  "region": "us-east-1",
+  "bucket": "hpp-24110391-use1-280606",
+  "role_arn": "arn:aws:iam::<ACCOUNT_ID>:role/LabRole",
+  "data_id": "ames-v1-seed42",
+  "model_version": "hpp-xgb-run-20261217-114009-d4",
+  "model_artifact_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz",
+  "container_image_uri": "683313688378.dkr.ecr.us-east-1.amazonaws.com/sagemaker-xgboost:1.7-1",
+  "endpoint_name": "hpp-24110391-endpoint-w3",
+  "instance_type": "ml.m5.large",
+  "instance_count": 1,
+  "lambda_function_name": "hpp-24110391-predict-w3",
+  "api_name": "hpp-24110391-http-api-w3",
+  "stage_name": "v1",
+  "route_key": "POST /predict",
+  "access_log_group_name": "/aws/apigateway/hpp-24110391-http-api-w3",
+  "stack_name": "hpp-24110391-serving-w3",
+  "tags": {
+    "Project": "HousePricePrediction",
+    "Owner": "24110391"
+  }
+}

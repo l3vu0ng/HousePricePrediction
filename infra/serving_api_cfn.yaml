@@ -1,0 +1,154 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  HousePricePrediction Week 3 parameterized serving stack:
+  Lambda (existing LabRole) + HTTP API (POST /predict with AWS_IAM) +
+  CloudWatch Access Logs with synchronized request_id.
+
+Parameters:
+  ProjectTag:
+    Type: String
+    Default: HousePricePrediction
+    Description: Gia tri tag Project cho toan bo tai nguyen ho tro tag.
+  OwnerTag:
+    Type: String
+    Default: "24110391"
+    Description: Gia tri tag Owner (MSSV).
+  LabRoleArn:
+    Type: String
+    Description: ARN cua IAM Role co san trong AWS Learner Lab (khong tao IAM Role moi).
+  LambdaFunctionName:
+    Type: String
+    Default: hpp-24110391-predict-w3
+    Description: Ten ham AWS Lambda phuc vu du doan.
+  LambdaCodeBucket:
+    Type: String
+    Description: Ten S3 bucket chua goi ZIP trien khai Lambda.
+  LambdaCodeKey:
+    Type: String
+    Description: S3 object key cua goi ZIP trien khai Lambda.
+  EndpointName:
+    Type: String
+    Default: hpp-24110391-endpoint-w3
+    Description: Ten SageMaker Real-Time Endpoint ma Lambda se goi.
+  ModelVersion:
+    Type: String
+    Default: hpp-xgb-run-20261217-114009-d4
+    Description: Ten training job / phien ban mo hinh da chot.
+  ApiName:
+    Type: String
+    Default: hpp-24110391-http-api-w3
+    Description: Ten HTTP API Gateway.
+  StageName:
+    Type: String
+    Default: v1
+    Description: Ten stage HTTP API.
+  AccessLogGroupName:
+    Type: String
+    Default: /aws/apigateway/hpp-24110391-http-api-w3
+    Description: Ten CloudWatch Log Group luu access log cua API Gateway.
+
+Resources:
+  ApiAccessLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      LogGroupName: !Ref AccessLogGroupName
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+  PredictLambdaFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref LambdaFunctionName
+      Description: HousePricePrediction Week 3 Lambda handler (POST /predict -> SageMaker XGBoost)
+      Runtime: python3.10
+      Handler: handler.lambda_handler
+      Role: !Ref LabRoleArn
+      MemorySize: 256
+      Timeout: 15
+      Code:
+        S3Bucket: !Ref LambdaCodeBucket
+        S3Key: !Ref LambdaCodeKey
+      Environment:
+        Variables:
+          ENDPOINT_NAME: !Ref EndpointName
+          MODEL_VERSION: !Ref ModelVersion
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectTag
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+  PredictHttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Ref ApiName
+      ProtocolType: HTTP
+      Description: HousePricePrediction HTTP API (AWS_IAM) -> Lambda -> SageMaker Endpoint
+      Tags:
+        Project: !Ref ProjectTag
+        Owner: !Ref OwnerTag
+
+  PredictIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref PredictHttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt PredictLambdaFunction.Arn
+      IntegrationMethod: POST
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 15000
+
+  PredictRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PredictHttpApi
+      RouteKey: "POST /predict"
+      AuthorizationType: AWS_IAM
+      Target: !Sub "integrations/${PredictIntegration}"
+
+  PredictStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn:
+      - ApiAccessLogGroup
+      - PredictRoute
+    Properties:
+      ApiId: !Ref PredictHttpApi
+      StageName: !Ref StageName
+      AutoDeploy: true
+      AccessLogSettings:
+        DestinationArn: !Sub "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:${AccessLogGroupName}"
+        Format: '{"request_id":"$context.requestId","request_time":"$context.requestTime","http_method":"$context.httpMethod","route_key":"$context.routeKey","status":"$context.status","response_latency_ms":"$context.responseLatency","integration_status":"$context.integrationStatus","integration_latency_ms":"$context.integrationLatency","integration_error":"$context.integrationErrorMessage","authorizer_error":"$context.authorizer.error","error_message":"$context.error.message","source_ip":"$context.identity.sourceIp"}'
+      Tags:
+        Project: !Ref ProjectTag
+        Owner: !Ref OwnerTag
+
+  LambdaInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref PredictLambdaFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${PredictHttpApi}/${StageName}/POST/predict"
+
+Outputs:
+  ApiId:
+    Description: ID cua HTTP API Gateway.
+    Value: !Ref PredictHttpApi
+  ApiEndpoint:
+    Description: Base endpoint cua HTTP API Gateway.
+    Value: !GetAtt PredictHttpApi.ApiEndpoint
+  InvokeUrl:
+    Description: URL day du cho route POST /predict.
+    Value: !Sub "${PredictHttpApi.ApiEndpoint}/${StageName}/predict"
+  LambdaFunctionArn:
+    Description: ARN cua AWS Lambda function.
+    Value: !GetAtt PredictLambdaFunction.Arn
+  AccessLogGroupName:
+    Description: Ten CloudWatch Log Group luu API Gateway access log.
+    Value: !Ref AccessLogGroupName
