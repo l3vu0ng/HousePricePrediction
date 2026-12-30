@@ -1,0 +1,329 @@
+{
+  "week": 4,
+  "session": "4.1_acceptance_on_submission_commit",
+  "generated_at_utc": "2026-12-30T07:54:51.213125+00:00",
+  "account_id": "339713166540",
+  "region": "us-east-1",
+  "git_commit": "f708cf2e4a3b69783af1e9c347f34b727aac697a",
+  "is_git_clean": false,
+  "run_id": "run-20261217-114009",
+  "model_version": "hpp-xgb-run-20261217-114009-d4",
+  "model_artifact_sha256": "de6344bd09eed9687d4c04707b7acb1f83d414d66edf1bff27398f1764a16f47",
+  "unit_tests_passed": true,
+  "api_deploy": {
+    "deploy_mode": "cloudformation",
+    "fallback_reason": null,
+    "account_id": "339713166540",
+    "region": "us-east-1",
+    "stack_name": "hpp-24110391-serving-w4",
+    "stack_id": "arn:aws:cloudformation:us-east-1:339713166540:stack/hpp-24110391-serving-w4/f361bfb0-0424-11f2-b1cc-0affed9feaeb",
+    "stack_status": "CREATE_COMPLETE",
+    "api_id": "wurvvtmz4l",
+    "api_name": "hpp-24110391-http-api-w4",
+    "api_endpoint": "https://wurvvtmz4l.execute-api.us-east-1.amazonaws.com",
+    "invoke_url": "https://wurvvtmz4l.execute-api.us-east-1.amazonaws.com/v1/predict",
+    "route_key": "POST /predict",
+    "authorization_type": "AWS_IAM",
+    "lambda_function_name": "hpp-24110391-predict-w4",
+    "lambda_function_arn": "arn:aws:lambda:us-east-1:339713166540:function:hpp-24110391-predict-w4",
+    "access_log_group_name": "/aws/apigateway/hpp-24110391-http-api-w4",
+    "lambda_zip_s3_uri": "s3://hpp-24110391-use1-280606/infra/lambda/hpp-24110391-predict-w4-e80f3e84948f.zip",
+    "lambda_zip_sha256": "e80f3e84948fa550eed63d7b5ed4b8132aabcb947af55d1cf280117833c6a12c",
+    "deployed_at_utc": "2026-12-30T07:45:45.404291+00:00"
+  },
+  "endpoint_deploy": {
+    "reused_existing": false,
+    "account_id": "339713166540",
+    "region": "us-east-1",
+    "endpoint_name": "hpp-24110391-endpoint-w4",
+    "endpoint_arn": "arn:aws:sagemaker:us-east-1:339713166540:endpoint/hpp-24110391-endpoint-w4",
+    "endpoint_status": "InService",
+    "endpoint_config_name": "hpp-24110391-w4-cfg-20261230-074557",
+    "model_name": "hpp-24110391-w4-model-20261230-074557",
+    "instance_type": "ml.m5.large",
+    "instance_count": 1,
+    "model_artifact_uri": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz",
+    "created_at_utc": "2026-12-30T07:45:57.654558+00:00",
+    "inservice_at_utc": "2026-12-30T07:49:45.483281+00:00",
+    "deploy_duration_seconds": 227.8
+  },
+  "endpoint_teardown": {
+    "region": "us-east-1",
+    "endpoint_name": "hpp-24110391-endpoint-w4",
+    "endpoint_existed": false,
+    "delete_requested_at_utc": "2026-12-30T07:53:00.778682+00:00",
+    "verified_deleted_at_utc": "2026-12-30T07:53:01.182282+00:00",
+    "remaining_endpoints": [],
+    "deleted_endpoint_config": null,
+    "deleted_model": null,
+    "s3_artifact_preserved": "s3://hpp-24110391-use1-280606/models/run-20261217-114009/hpp-xgb-run-20261217-114009-d4/output/model.tar.gz"
+  },
+  "endpoint_lifetime_seconds": 423.5,
+  "three_way_parity": {
+    "pid": "0526350040",
+    "csv_row": "896,11622,5,1961,1,1",
+    "notebook_price_usd": 124699.75,
+    "endpoint_direct_price_usd": 124699.75,
+    "endpoint_direct_latency_ms": 201.46,
+    "api_reversed_json_price_usd": 124699.75,
+    "api_reversed_json_latency_ms": 3202.56,
+    "api_request_id": "JMGoBjnmIAMEJSQ=",
+    "max_diff_usd": 0.0,
+    "passed": true
+  },
+  "observability_batch": [
+    {
+      "label": "ref_val_PID_0526350040",
+      "status_code": 200,
+      "latency_ms": 3202.56,
+      "request_id": "JMGoBjnmIAMEJSQ=",
+      "predicted_price_usd": 124699.75,
+      "actual_price_usd": 105000.0,
+      "called_at_utc": "2026-12-30T07:50:39.642749+00:00"
+    },
+    {
+      "label": "test_idx0_PID_0527182190",
+      "status_code": 200,
+      "latency_ms": 102.3,
+      "request_id": "JMGohjMVoAMEJFw=",
+      "predicted_price_usd": 229732.0,
+      "actual_price_usd": 212000.0,
+      "called_at_utc": "2026-12-30T07:50:39.746436+00:00"
+    },
+    {
+      "label": "test_idx1_PID_0527402200",
+      "status_code": 200,
+      "latency_ms": 90.42,
+      "request_id": "JMGoiiaWoAMEcZQ=",
+      "predicted_price_usd": 149079.36,
+      "actual_price_usd": 149000.0,
+      "called_at_utc": "2026-12-30T07:50:39.837937+00:00"
+    },
+    {
+      "label": "test_idx2_PID_0527427230",
+      "status_code": 200,
+      "latency_ms": 105.85,
+      "request_id": "JMGojis6oAMEJpw=",
+      "predicted_price_usd": 189771.61,
+      "actual_price_usd": 184000.0,
+      "called_at_utc": "2026-12-30T07:50:39.944615+00:00"
+    },
+    {
+      "label": "test_idx3_PID_0527451180",
+      "status_code": 200,
+      "latency_ms": 82.63,
+      "request_id": "JMGokiZLoAMEcCA=",
+      "predicted_price_usd": 103699.52,
+      "actual_price_usd": 96000.0,
+      "called_at_utc": "2026-12-30T07:50:40.028249+00:00"
+    },
+    {
+      "label": "test_idx4_PID_0527452190",
+      "status_code": 200,
+      "latency_ms": 78.44,
+      "request_id": "JMGolhXLoAMEcIw=",
+      "predicted_price_usd": 148421.47,
+      "actual_price_usd": 127500.0,
+      "called_at_utc": "2026-12-30T07:50:40.107473+00:00"
+    }
+  ],
+  "error_cases": {
+    "400": {
+      "status": 400,
+      "latency_ms": 64.11,
+      "request_id": "JMGomggsIAMEJWQ=",
+      "body": {
+        "error": "Invalid request payload",
+        "details": [
+          "Thiếu trường bắt buộc: garage_cars.",
+          "Trường 'overall_quality' phải <= 10."
+        ],
+        "request_id": "JMGomggsIAMEJWQ="
+      }
+    },
+    "403": {
+      "status": 403,
+      "latency_ms": 23.85,
+      "request_id": "JMGomirvoAMEcGA=",
+      "body": {
+        "message": "Forbidden"
+      }
+    },
+    "503": {
+      "status": 503,
+      "latency_ms": 201.04,
+      "request_id": "JMG-pis-oAMEYzQ=",
+      "body": {
+        "error": "Prediction service unavailable",
+        "request_id": "JMG-pis-oAMEYzQ="
+      }
+    }
+  },
+  "cloudwatch_correlation": [
+    {
+      "case": "200_valid_reversed_keys",
+      "expected_status": 200,
+      "request_id": "JMGoBjnmIAMEJSQ=",
+      "client_latency_ms": 3202.56,
+      "apigw_access_log_found": true,
+      "lambda_log_found": true,
+      "apigw_message": "{\"request_id\":\"JMGoBjnmIAMEJSQ=\",\"request_time\":\"30/Dec/2026:07:50:36 +0000\",\"http_method\":\"POST\",\"route_key\":\"POST /predict\",\"status\":\"200\",\"response_latency_ms\":\"3171\",\"integration_status\":\"200\",\"integration_latency_ms\":\"3143\",\"integration_error\":\"-\",\"authorizer_error\":\"-\",\"error_message\":\"-\",\"source_ip\":\"34.236.18.197\"}",
+      "lambda_message": "[INFO]\t2026-12-30T07:50:39.634Z\t910a0a49-7227-49b7-80b4-c452ab21b68d\t{\"event\": \"predict_succeeded\", \"request_id\": \"JMGoBjnmIAMEJSQ=\", \"model_version\": \"hpp-xgb-run-20261217-114009-d4\", \"endpoint_name\": \"hpp-24110391-endpoint-w4\", \"status_code\": 200, \"endpoint_invoke_ms\": 202.35, \"predicted_price\": 124699.75}"
+    },
+    {
+      "case": "400_signed_invalid_payload",
+      "expected_status": 400,
+      "request_id": "JMGomggsIAMEJWQ=",
+      "client_latency_ms": 64.11,
+      "apigw_access_log_found": true,
+      "lambda_log_found": true,
+      "apigw_message": "{\"request_id\":\"JMGomggsIAMEJWQ=\",\"request_time\":\"30/Dec/2026:07:50:40 +0000\",\"http_method\":\"POST\",\"route_key\":\"POST /predict\",\"status\":\"400\",\"response_latency_ms\":\"36\",\"integration_status\":\"200\",\"integration_latency_ms\":\"18\",\"integration_error\":\"-\",\"authorizer_error\":\"-\",\"error_message\":\"-\",\"source_ip\":\"34.236.18.197\"}",
+      "lambda_message": "[INFO]\t2026-12-30T07:50:40.167Z\tfc4577ac-c8e6-4f69-8ce2-f631bc1c7f0f\t{\"event\": \"predict_validation_failed\", \"request_id\": \"JMGomggsIAMEJWQ=\", \"model_version\": \"hpp-xgb-run-20261217-114009-d4\", \"status_code\": 400, \"error_count\": 2}"
+    },
+    {
+      "case": "403_unsigned_request",
+      "expected_status": 403,
+      "request_id": "JMGomirvoAMEcGA=",
+      "client_latency_ms": 23.85,
+      "apigw_access_log_found": true,
+      "lambda_log_found": false,
+      "apigw_message": "{\"request_id\":\"JMGomirvoAMEcGA=\",\"request_time\":\"30/Dec/2026:07:50:40 +0000\",\"http_method\":\"POST\",\"route_key\":\"POST /predict\",\"status\":\"403\",\"response_latency_ms\":\"0\",\"integration_status\":\"-\",\"integration_latency_ms\":\"-\",\"integration_error\":\"-\",\"authorizer_error\":\"The request for the IAM Authorizer doesn't match the format that API Gateway expects.\",\"error_message\":\"Forbidden\",\"source_ip\":\"34.236.18.197\"}",
+      "lambda_message": null
+    },
+    {
+      "case": "503_endpoint_deleted",
+      "expected_status": 503,
+      "request_id": "JMG-pis-oAMEYzQ=",
+      "client_latency_ms": 201.04,
+      "apigw_access_log_found": true,
+      "lambda_log_found": true,
+      "apigw_message": "{\"request_id\":\"JMG-pis-oAMEYzQ=\",\"request_time\":\"30/Dec/2026:07:53:01 +0000\",\"http_method\":\"POST\",\"route_key\":\"POST /predict\",\"status\":\"503\",\"response_latency_ms\":\"158\",\"integration_status\":\"200\",\"integration_latency_ms\":\"143\",\"integration_error\":\"-\",\"authorizer_error\":\"-\",\"error_message\":\"-\",\"source_ip\":\"34.236.18.197\"}",
+      "lambda_message": "[ERROR]\t2026-12-30T07:53:01.372Z\tb44437f1-29cd-45a0-bd99-347b09ae6a20\t{\"event\": \"predict_endpoint_error\", \"request_id\": \"JMG-pis-oAMEYzQ=\", \"model_version\": \"hpp-xgb-run-20261217-114009-d4\", \"endpoint_name\": \"hpp-24110391-endpoint-w4\", \"status_code\": 503, \"endpoint_invoke_ms\": 123.16, \"error_code\": \"ValidationError\"}"
+    }
+  ],
+  "cloudwatch_metrics": {
+    "sagemaker": {
+      "Invocations": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Sum": 8.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Sum": 1.0,
+          "Unit": "None"
+        }
+      ],
+      "ModelLatency": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Average": 8415.75,
+          "Unit": "Microseconds"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Average": 9554.0,
+          "Unit": "Microseconds"
+        }
+      ],
+      "OverheadLatency": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Average": 30911.875,
+          "Unit": "Microseconds"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Average": 8377.0,
+          "Unit": "Microseconds"
+        }
+      ],
+      "Invocation5XXErrors": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        }
+      ]
+    },
+    "lambda": {
+      "Invocations": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Sum": 8.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-30T07:53:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        }
+      ],
+      "Duration": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Average": 372.10625000000005,
+          "Unit": "Milliseconds"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Average": 36.07,
+          "Unit": "Milliseconds"
+        },
+        {
+          "Timestamp": "2026-12-30T07:53:00+00:00",
+          "Average": 125.34,
+          "Unit": "Milliseconds"
+        }
+      ],
+      "Errors": [
+        {
+          "Timestamp": "2026-12-30T07:50:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-30T07:51:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-30T07:53:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        }
+      ]
+    }
+  },
+  "api_teardown": {
+    "region": "us-east-1",
+    "deleted_stack": "hpp-24110391-serving-w4",
+    "deleted_apis": [],
+    "deleted_lambda": null,
+    "access_log_group_retained": "/aws/apigateway/hpp-24110391-http-api-w4",
+    "cleaned_at_utc": "2026-12-30T07:54:50.777347+00:00"
+  },
+  "final_status": {
+    "account_id": "339713166540",
+    "region": "us-east-1",
+    "checked_at_utc": "2026-12-30T07:54:51.205874+00:00",
+    "endpoints": [],
+    "apis": [],
+    "lambda": null,
+    "cloudformation_stack": null,
+    "access_log_groups": [
+      "/aws/apigateway/hpp-24110391-http-api-w4"
+    ]
+  }
+}
