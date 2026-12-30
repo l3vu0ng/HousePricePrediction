@@ -454,6 +454,16 @@ def deploy_api_stack(
         return res
 
 
+def build_hosting_resource_names(
+    endpoint_name: str,
+    timestamp: str | None = None,
+) -> tuple[str, str]:
+    """Sinh tên SageMaker Model và EndpointConfig khớp endpoint (giới hạn <= 63 ký tự)."""
+    ts = timestamp or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    base = endpoint_name.replace("-endpoint", "").strip("-")[:38] or "hpp-hosting"
+    return f"{base}-model-{ts}", f"{base}-cfg-{ts}"
+
+
 def deploy_endpoint(
     params: dict[str, Any],
     *,
@@ -500,9 +510,7 @@ def deploy_endpoint(
     except ClientError:
         pass
 
-    ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    model_name = f"hpp-24110391-model-w3-{ts}"
-    config_name = f"hpp-24110391-cfg-w3-{ts}"
+    model_name, config_name = build_hosting_resource_names(endpoint_name)
     created_at = datetime.now(timezone.utc)
 
     sm.create_model(

@@ -1,0 +1,12 @@
+# Nhật ký cá nhân Tuần 3 — Tích hợp, đánh giá và truy vết lỗi
+
+> Ghi chú theo góp ý giảng viên: 7 commit của Tuần 3 đều thực hiện trong ngày 25/12/2026, trùng đúng ngày làm việc buổi 3.1–3.4. Sang Tuần 4 sẽ commit tách theo tiến độ từng buổi để dễ đối chiếu.
+
+| Tuần/ngày | Họ tên, MSSV | Vai trò | Đầu việc | Bắt đầu–kết thúc, múi giờ | Giờ thực | Kết quả hoặc vướng mắc | Commit/minh chứng |
+| --- | --- | --- | --- | --- | ---: | --- | --- |
+| W3 / 25/12/2026 | Võ Lê Vương, 24110391 | Đánh giá mô hình | Buổi 3.1: Xác minh `idle60` (`crond`, log cron), nạp artifact chính từ S3 (`de6344bd...`), chấm Baseline và XGBoost (`d4`) trên 440 mẫu test (`ames-v1-seed42`), xuất `predictions_test.csv` và biểu đồ. | UTC+7 (2 giờ thực) | 2 | Test RMSE `$29,955.39` (giảm `$57,422.39` so với baseline `$87,377.78`), MAE `$20,379.00` (giảm `$41,895.93` so với `$62,274.93`); sai lệch tái tính CSV = `0,00 USD`. | `e143f5a`, `9f5b608`, `0bc3149` · `01a`–`01e` |
+| W3 / 25/12/2026 | Võ Lê Vương, 24110391 | Kỹ sư hạ tầng | Buổi 3.2: Tham số hóa hạ tầng thành CloudFormation `infra/serving_api_cfn.yaml` (dùng `LabRole`, bật Access Log JSON `$context.requestId`), `infra/params.week3.json` và CLI `infra/deploy_service.py`. | UTC+7 (3 giờ thực) | 3 | Stack `hpp-24110391-serving-w3` đạt `CREATE_COMPLETE` trực tiếp từ Git commit `eb629e7`; 26/26 unit tests đạt. | `eb629e7`, `0bc3149` · `02a`–`02e` |
+| W3 / 25/12/2026 | Võ Lê Vương, 24110391 | Tích hợp toàn tuyến | Buổi 3.3: Dựng endpoint `hpp-24110391-endpoint-w3` (`1 × ml.m5.large`, `InService` trong `227,5s`), kiểm tra 3-way parity, 5 mẫu quan sát `200`, ca `400`, `403`, xóa endpoint sau `456,9s` (`7,6` phút) và thử `503`. | UTC+7 (3 giờ thực) | 3 | 3-way parity khớp `$124,699.75` (`0,0000 USD`), `list_endpoints == []`, `503` sạch (`I7OJ6hx1IAMEczg=`). | `9f5b608`, `0bc3149` · `03a`–`04b` |
+| W3 / 25/12/2026 | Võ Lê Vương, 24110391 | Giám sát & nghiệm thu | Buổi 3.4: Đối chiếu CloudWatch Logs theo `request_id` (`4/4` Access Log, `3/3` Lambda Log; `403` không gọi Lambda), tra metrics SageMaker/Lambda, dọn sạch stack tạm và kiểm chứng tự dừng `autostop.py` (`StopNotebookInstance` trên CloudTrail). | UTC+7 (2 giờ thực) | 2 | SageMaker `Invocations=10`, `ModelLatency Avg=11,86 ms` (`5,05–6,01 ms` warm), `Invocation5XXErrors=0`; Lambda `Invocations=12`, `Errors=0`; bổ sung E01 `06c`–`06e` vào Tuần 1. | `9f5b608`, `0bc3149`, `ee62e7a`, `68c0dc6`, `c94749e` |
+
+**Tổng giờ thực tế Tuần 3:** 10 giờ.
