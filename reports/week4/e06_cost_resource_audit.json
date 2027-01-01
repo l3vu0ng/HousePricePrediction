@@ -1,0 +1,428 @@
+{
+  "evidence_id": "E06",
+  "audited_at_utc": "2027-01-01T10:02:28.158494+00:00",
+  "account_id": "339713166540",
+  "primary_region": "us-east-1",
+  "regions_checked": [
+    "us-east-1",
+    "us-west-2"
+  ],
+  "tag_filter": {
+    "Project": "HousePricePrediction",
+    "Owner": "24110391"
+  },
+  "summary": {
+    "primary_region": "us-east-1",
+    "cross_regions_checked": [
+      "us-west-2"
+    ],
+    "primary_region_clean_serving": true,
+    "cross_region_resource_count": 0,
+    "tagged_resources_count": 0,
+    "notebook_statuses": {
+      "hpp-24110391-notebook": "InService"
+    }
+  },
+  "region_audits": {
+    "us-east-1": {
+      "region": "us-east-1",
+      "total_region_endpoints": 0,
+      "sagemaker": {
+        "endpoints": [],
+        "endpoint_configs": [],
+        "models": [],
+        "notebook_instances": [
+          {
+            "name": "hpp-24110391-notebook",
+            "status": "InService",
+            "instance_type": "ml.t3.medium",
+            "volume_size_gb": 5
+          }
+        ],
+        "training_jobs": [
+          {
+            "job_name": "hpp-xgb-run-20261217-114009-d6",
+            "status": "Completed",
+            "instance_type": "ml.m5.large",
+            "training_time_seconds": 144,
+            "billable_time_seconds": 144,
+            "creation_time_utc": "2026-12-17T11:45:02.475000+00:00",
+            "training_end_time_utc": "2026-12-17T11:48:09.604000+00:00"
+          },
+          {
+            "job_name": "hpp-xgb-run-20261217-114009-d4",
+            "status": "Completed",
+            "instance_type": "ml.m5.large",
+            "training_time_seconds": 134,
+            "billable_time_seconds": 134,
+            "creation_time_utc": "2026-12-17T11:41:45.895000+00:00",
+            "training_end_time_utc": "2026-12-17T11:44:50.746000+00:00"
+          }
+        ]
+      },
+      "cloudformation_active_stacks": [],
+      "apigateway_apis": [],
+      "lambda_functions": [],
+      "ec2": {
+        "active_instances": [],
+        "active_volumes": []
+      },
+      "cloudwatch_log_groups": [
+        {
+          "name": "/aws/apigateway/hpp-24110391-http-api-w3",
+          "stored_bytes": 3621,
+          "retention_days": 14
+        },
+        {
+          "name": "/aws/apigateway/hpp-24110391-http-api-w4",
+          "stored_bytes": 3290,
+          "retention_days": 14
+        },
+        {
+          "name": "/aws/lambda/hpp-24110391-predict",
+          "stored_bytes": 3136,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/lambda/hpp-24110391-predict-w3",
+          "stored_bytes": 4735,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/lambda/hpp-24110391-predict-w4",
+          "stored_bytes": 3673,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/sagemaker/Endpoints/hpp-24110391-endpoint-w2",
+          "stored_bytes": 13049,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/sagemaker/Endpoints/hpp-24110391-endpoint-w3",
+          "stored_bytes": 11969,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/sagemaker/Endpoints/hpp-24110391-endpoint-w4",
+          "stored_bytes": 10748,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/sagemaker/NotebookInstances",
+          "stored_bytes": 185068,
+          "retention_days": null
+        },
+        {
+          "name": "/aws/sagemaker/TrainingJobs",
+          "stored_bytes": 17558,
+          "retention_days": null
+        }
+      ],
+      "s3": {
+        "bucket_name": "hpp-24110391-use1-280606",
+        "total_objects": 28,
+        "total_bytes": 1832011,
+        "total_mb": 1.7471,
+        "total_gb": 0.001706,
+        "by_prefix": {
+          "infra/": {
+            "object_count": 4,
+            "total_bytes": 15832
+          },
+          "models/": {
+            "object_count": 3,
+            "total_bytes": 225264
+          },
+          "processed/": {
+            "object_count": 9,
+            "total_bytes": 173181
+          },
+          "raw/": {
+            "object_count": 2,
+            "total_bytes": 960807
+          },
+          "reports/": {
+            "object_count": 10,
+            "total_bytes": 456927
+          }
+        }
+      },
+      "tagged_resources": {
+        "tag_filter": {
+          "Project": "HousePricePrediction",
+          "Owner": "24110391"
+        },
+        "total_count": 0,
+        "by_service": {},
+        "untagged_or_child_resources_note": "Không đọc được Resource Groups Tagging API hoặc chưa có tài nguyên gắn đủ hai nhãn."
+      },
+      "is_clean_serving": true,
+      "errors": [
+        {
+          "service": "resourcegroupstaggingapi",
+          "error_code": "ParamValidationError",
+          "error_message": "Parameter validation failed:\nUnknown parameter in TagFilters[0]: \"Value\", must be one of: Key, Values\nUnknown parameter in TagFilters[1]: \"Value\", must be one of: Key, Values"
+        }
+      ]
+    },
+    "us-west-2": {
+      "region": "us-west-2",
+      "total_region_endpoints": 0,
+      "sagemaker": {
+        "endpoints": [],
+        "endpoint_configs": [],
+        "models": [],
+        "notebook_instances": [],
+        "training_jobs": []
+      },
+      "cloudformation_active_stacks": [],
+      "apigateway_apis": [],
+      "lambda_functions": [],
+      "ec2": {
+        "active_instances": [],
+        "active_volumes": []
+      },
+      "cloudwatch_log_groups": [],
+      "s3": null,
+      "tagged_resources": {
+        "tag_filter": {
+          "Project": "HousePricePrediction",
+          "Owner": "24110391"
+        },
+        "total_count": 0,
+        "by_service": {},
+        "untagged_or_child_resources_note": "Không đọc được Resource Groups Tagging API hoặc chưa có tài nguyên gắn đủ hai nhãn."
+      },
+      "is_clean_serving": true,
+      "errors": [
+        {
+          "service": "resourcegroupstaggingapi",
+          "error_code": "ParamValidationError",
+          "error_message": "Parameter validation failed:\nUnknown parameter in TagFilters[0]: \"Value\", must be one of: Key, Values\nUnknown parameter in TagFilters[1]: \"Value\", must be one of: Key, Values"
+        }
+      ]
+    }
+  },
+  "cost_explorer": {
+    "available": true,
+    "time_period": {
+      "Start": "2026-12-09",
+      "End": "2027-01-01"
+    },
+    "tag_filter": {
+      "Project": "HousePricePrediction",
+      "Owner": "24110391"
+    },
+    "by_region_and_service": [
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "global",
+        "service": "Amazon Simple Storage Service"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "AWS CloudFormation"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "AWS CloudShell"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": -2e-06,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "AWS Data Transfer"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "AWS Key Management Service"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "AWS Lambda"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "Amazon API Gateway"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": -0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "Amazon SageMaker"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "Amazon Simple Notification Service"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 2e-06,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "Amazon Simple Storage Service"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": -0.0,
+        "unit": "USD",
+        "region": "us-east-1",
+        "service": "AmazonCloudWatch"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-east-2",
+        "service": "AmazonCloudWatch"
+      },
+      {
+        "start": "2026-12-09",
+        "end": "2027-01-01",
+        "amount_usd": 0.0,
+        "unit": "USD",
+        "region": "us-west-2",
+        "service": "AmazonCloudWatch"
+      }
+    ],
+    "by_project_tag_and_region": []
+  },
+  "usage_cost_estimate": {
+    "pricing_reference_us_east_1": {
+      "sagemaker_notebook_ml_t3_medium_per_hour": 0.05,
+      "sagemaker_training_ml_m5_large_per_hour": 0.115,
+      "sagemaker_hosting_ml_m5_large_per_hour": 0.115,
+      "ebs_gp2_per_gb_month": 0.1,
+      "s3_standard_per_gb_month": 0.023,
+      "apigw_http_api_per_million_requests": 1.0,
+      "lambda_per_million_requests": 0.2,
+      "cw_logs_storage_per_gb_month": 0.03,
+      "cw_logs_ingestion_per_gb": 0.5
+    },
+    "line_items": {
+      "notebook_ml_t3_medium": {
+        "hours": 8.5,
+        "estimated_cost_usd": 0.425
+      },
+      "training_ml_m5_large": {
+        "billable_seconds": 278.0,
+        "billable_hours": 0.0772,
+        "estimated_cost_usd": 0.0089
+      },
+      "hosting_endpoint_ml_m5_large": {
+        "wait_deploy_seconds": 671.3,
+        "active_test_seconds": 1526.1,
+        "total_seconds": 2197.4,
+        "estimated_cost_usd": 0.0702,
+        "sessions": [
+          {
+            "session": "week2_buoi_2.3",
+            "instance_type": "ml.m5.large",
+            "wait_deploy_seconds": 0.0,
+            "active_test_seconds": 396.0,
+            "total_seconds": 396.0,
+            "wait_deploy_cost_usd": 0.0,
+            "active_test_cost_usd": 0.0126,
+            "total_cost_usd": 0.0126
+          },
+          {
+            "session": "week3_buoi_3.3",
+            "instance_type": "ml.m5.large",
+            "wait_deploy_seconds": 227.5,
+            "active_test_seconds": 229.4,
+            "total_seconds": 456.9,
+            "wait_deploy_cost_usd": 0.0073,
+            "active_test_cost_usd": 0.0073,
+            "total_cost_usd": 0.0146
+          },
+          {
+            "session": "week4_buoi_4.3_demo",
+            "instance_type": "ml.m5.large",
+            "wait_deploy_seconds": 216.0,
+            "active_test_seconds": 705.0,
+            "total_seconds": 921.0,
+            "wait_deploy_cost_usd": 0.0069,
+            "active_test_cost_usd": 0.0225,
+            "total_cost_usd": 0.0294
+          },
+          {
+            "session": "week4_buoi_4.1",
+            "instance_type": "ml.m5.large",
+            "wait_deploy_seconds": 227.8,
+            "active_test_seconds": 195.7,
+            "total_seconds": 423.5,
+            "wait_deploy_cost_usd": 0.0073,
+            "active_test_cost_usd": 0.0063,
+            "total_cost_usd": 0.0135
+          }
+        ]
+      },
+      "ebs_notebook_storage": {
+        "volume_gb": 5.0,
+        "days": 23.0,
+        "estimated_cost_usd": 0.3833
+      },
+      "s3_standard_storage": {
+        "total_bytes": 1832011,
+        "total_gb": 0.001706,
+        "estimated_cost_usd": 0.0
+      },
+      "apigateway_http_api": {
+        "requests": 35,
+        "estimated_cost_usd": 0.0
+      },
+      "lambda_requests": {
+        "requests": 35,
+        "estimated_cost_usd": 0.0
+      },
+      "cloudwatch_logs_storage": {
+        "stored_bytes": 256847,
+        "stored_gb": 0.000239,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "estimated_project_total_usd": 0.8875,
+    "learner_lab_reconciliation": {
+      "balance_start_usd": 100.0,
+      "balance_end_usd": null,
+      "lab_actual_spent_usd": null,
+      "variance_usd": null
+    }
+  },
+  "git_commit": "d0993781a8a2ee05276c2a8daa87d9187fd46a71"
+}

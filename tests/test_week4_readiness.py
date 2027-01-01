@@ -141,6 +141,9 @@ class _FakeLogsClient:
 
 class _FakeTaggingClient:
     def get_resources(self, **kwargs):
+        for tf in kwargs.get("TagFilters", []):
+            assert set(tf.keys()) == {"Key", "Values"}, f"TagFilter sai schema boto3: {tf}"
+            assert isinstance(tf["Values"], list) and len(tf["Values"]) >= 1
         return {
             "ResourceTagMappingList": [
                 {

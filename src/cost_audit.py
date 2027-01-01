@@ -112,8 +112,8 @@ def _audit_tagged_resources(
     owner_tag: str,
 ) -> dict[str, Any]:
     tag_filters = [
-        {"Key": "Project", "Value": project_tag},
-        {"Key": "Owner", "Value": owner_tag},
+        {"Key": "Project", "Values": [project_tag]},
+        {"Key": "Owner", "Values": [owner_tag]},
     ]
     by_service: dict[str, list[dict[str, Any]]] = defaultdict(list)
     total = 0
